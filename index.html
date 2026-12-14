@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfbf9">
+<title>婚礼 · 执行总控</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" id="brand">James &amp; Lily</div>
+  <nav class="tabs" id="tabs">
+    <button class="tab is-active" data-view="pass" type="button">请柬</button>
+    <button class="tab" data-view="board" type="button">现场</button>
+    <button class="tab is-hidden" data-view="admin" type="button">管理</button>
+  </nav>
+</header>
+
+<div class="update-bar is-hidden" id="update-bar">
+  <span>婚礼信息已更新</span>
+  <button class="update-btn" id="btn-update" type="button">刷新查看</button>
+</div>
+
+<main>
+
+  <!-- ========== 1. 请柬 ========== -->
+  <section id="view-pass" class="view view-pass">
+    <div class="cover">
+      <span class="cover-frame"></span>
+      <div class="cover-inner">
+        <p class="cover-sub">WE ARE GETTING MARRIED</p>
+        <h1 class="cover-name" id="p-name">James &amp; Lily</h1>
+        <span class="cover-rule"></span>
+        <p class="cover-date" id="p-date">日期待定</p>
+        <div class="countdown" id="p-countdown"></div>
+      </div>
+      <span class="cover-scroll"></span>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>婚礼详情</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span class="info-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7.5V12l3 1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <div class="info-body">
+            <span class="info-label">时间</span>
+            <p class="info-value" id="p-time">待定</p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z" stroke-linejoin="round"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+          </span>
+          <div class="info-body">
+            <span class="info-label">地点</span>
+            <p class="info-value" id="p-loc">待定</p>
+          </div>
+        </div>
+
+        <div class="info-actions">
+          <a class="btn btn-gold" id="p-map" href="#" rel="noopener">一键导航</a>
+          <button class="btn btn-ghost" id="p-copy-addr" type="button">复制地址</button>
+        </div>
+      </div>
+
+      <div class="album is-hidden" id="p-album">
+        <div class="album-head">
+          <h2>甜蜜时刻</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="album-strip" id="p-album-strip"></div>
+      </div>
+
+      <p class="footnote">诚邀您见证我们的幸福时刻</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. 现场安排 ========== -->
+  <section id="view-board" class="view is-hidden">
+    <div class="board-head">
+      <h2 class="page-title">现场安排</h2>
+      <span class="board-clock" id="b-clock"></span>
+    </div>
+
+    <div class="soon-card is-hidden" id="b-soon">
+      <p class="soon-label">现场安排尚未开启</p>
+      <p class="soon-title">距婚礼开始还有</p>
+      <div class="soon-count" id="b-soon-count"></div>
+      <p class="soon-note" id="b-soon-note"></p>
+    </div>
+
+    <div class="now-card" id="b-now-card">
+      <div class="now-top">
+        <span class="now-label">当前环节</span>
+        <span class="now-count" id="b-count">0/0</span>
+      </div>
+      <p class="now-task" id="b-now">—</p>
+      <p class="now-next" id="b-next"></p>
+      <div class="now-bar"><span id="b-bar"></span></div>
+      <div class="now-scale">
+        <span id="b-start">--:--</span>
+        <span id="b-end">--:--</span>
+      </div>
+    </div>
+
+    <div class="sos-card" id="b-sos-card">
+      <div class="sos-head">
+        <h3>紧急联络</h3>
+        <span class="sos-note">点号码直接拨</span>
+      </div>
+      <div id="b-sos"></div>
+    </div>
+  </section>
+
+  <!-- ========== 3. 管理 ========== -->
+  <section id="view-admin" class="view is-hidden">
+
+    <div id="admin-lock" class="lock-card">
+      <h2>管理验证</h2>
+      <input type="password" id="admin-pass" placeholder="请输入管理密码" autocomplete="current-password">
+      <button class="btn btn-dark" id="btn-unlock" type="button">进入</button>
+      <p class="hint">仅防误触，不做真实鉴权</p>
+    </div>
+
+    <div id="admin-panel" class="is-hidden">
+
+      <div class="card card-publish">
+        <div class="card-head">
+          <h3>发布</h3>
+          <span class="pub-state" id="pub-state">检测中…</span>
+        </div>
+        <p class="hint" id="pub-hint">正在检测本地服务…</p>
+        <p class="dirty-tip is-hidden" id="dirty-tip">有未发布的改动 —— 点下面「一键发布」才会生效</p>
+        <button class="btn btn-gold btn-block" id="btn-publish" type="button">一键发布</button>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btn-export" type="button">导出 data.js</button>
+          <button class="btn btn-ghost" id="btn-reset" type="button">恢复基线</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>基础信息</h3>
+        <label class="field">
+          <span>新人名称</span>
+          <input type="text" id="f-name">
+        </label>
+        <label class="field">
+          <span>婚礼时间</span>
+          <input type="datetime-local" id="f-date">
+        </label>
+        <label class="field">
+          <span>场地名称</span>
+          <input type="text" id="f-location">
+        </label>
+        <label class="field">
+          <span>完整地址（导航用）</span>
+          <input type="text" id="f-address">
+        </label>
+        <label class="field">
+          <span>现场页提前开放（小时，0 = 立即显示当前环节）</span>
+          <input type="number" id="f-lead" min="0" max="720" step="1" placeholder="72">
+        </label>
+        <button class="btn btn-dark" id="btn-save-info" type="button">保存到本机</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>流程</h3>
+          <div class="head-actions">
+            <button class="link" id="btn-add-flow" type="button">+ 新增</button>
+          </div>
+        </div>
+        <p class="hint">按时间自动排序，改完时间离开输入框就会归位。</p>
+        <div id="admin-flow" class="edit-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>甜蜜时刻</h3>
+          <div class="head-actions">
+            <button class="link" id="btn-add-photo" type="button">+ 照片</button>
+            <button class="link" id="btn-add-video" type="button">+ 视频</button>
+            <button class="link" id="btn-add-link" type="button">+ 链接</button>
+          </div>
+        </div>
+        <p class="hint">照片直接选文件上传（≤24MB）；视频可上传，也可填外链。空相册时请柬页不会显示这一块。</p>
+        <div id="admin-album" class="album-edit"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>人员与电话</h3>
+          <button class="link" id="btn-add-person" type="button">+ 新增</button>
+        </div>
+        <div id="admin-people" class="edit-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>密码</h3>
+        <label class="field">
+          <span>新密码</span>
+          <input type="text" id="f-password" placeholder="留空则不修改">
+        </label>
+        <button class="btn btn-dark" id="btn-save-pass" type="button">修改密码</button>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox is-hidden" id="lightbox">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="关闭">×</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="上一张">‹</button>
+  <div class="lb-stage" id="lb-stage"></div>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="下一张">›</button>
+  <p class="lb-caption" id="lb-caption"></p>
+  <span class="lb-count" id="lb-count"></span>
+</div>
+
+<input type="file" id="file-photo" accept="image/*" multiple class="is-hidden">
+<input type="file" id="file-video" accept="video/*" class="is-hidden">
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
